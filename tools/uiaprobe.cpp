@@ -188,8 +188,7 @@ int wmain(int argc, wchar_t** argv)
             else if (option == L"--visible") probe.visibleOnly = true;
             else
             {
-                fwprintf(stderr, L"unknown option %s
-", argv[i]);
+                fwprintf(stderr, L"unknown option %s\n", argv[i]);
                 return 2;
             }
         }
