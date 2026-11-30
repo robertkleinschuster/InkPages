@@ -132,6 +132,9 @@ namespace inkpages
         /// Sets the choices as if the user made them (e.g. the app's keyboard shortcuts for tools).
         virtual void Choose(ToolChoices choices) = 0;
         virtual void EnableButton(int id, bool enabled) = 0;
+        /// Enables or disables the library's own buttons (tools, undo/redo, the selection's commands) at once, e.g.
+        /// while the app shows something other than the surface; the app's buttons follow `EnableButton` only.
+        virtual void SetSurfaceButtonsEnabled(bool enabled) = 0;
         virtual void SetColors(std::optional<ToolbarColors> colors) = 0;
         /// Use 32-DIP icons instead of the default 16-DIP icons.
         virtual void SetLargeIcons(bool large) = 0;

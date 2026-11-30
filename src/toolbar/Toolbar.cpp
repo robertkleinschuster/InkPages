@@ -37,6 +37,7 @@ namespace inkpages
             ToolChoices const& Choices() const override { return choices; }
             void Choose(ToolChoices next) override;
             void EnableButton(int id, bool enabled) override;
+            void SetSurfaceButtonsEnabled(bool enabled) override;
             void SetColors(std::optional<ToolbarColors> palette) override;
             void SetLargeIcons(bool large) override;
             void SetDarkPaperPreview(bool dark) override;
@@ -70,6 +71,7 @@ namespace inkpages
             std::optional<ToolbarColors> colors;
             bool darkPaperPreview = false;
             bool largeIcons = false;
+            bool surfaceButtonsEnabled = true;
             std::shared_ptr<bool> alive = std::make_shared<bool>(true);
         };
 
@@ -244,6 +246,12 @@ namespace inkpages
             }
         }
 
+        void Bar::SetSurfaceButtonsEnabled(bool enabled)
+        {
+            surfaceButtonsEnabled = enabled;
+            UpdateStates();
+        }
+
         SurfaceStatus Bar::Status() const
         {
             return { surface.CanUndo(), surface.CanRedo(), surface.HasSelection(), stencils.ruler, stencils.protractor };
@@ -255,7 +263,7 @@ namespace inkpages
             for (ButtonSpec const& spec : ToolbarButtons(choices, extensions, bool(surface.copyArea)))
             {
                 if (spec.id >= ButtonId::Extension) continue; // the app enables its own
-                SendMessageW(bar, TB_ENABLEBUTTON, spec.id, IsEnabled(spec.id, status) && (spec.id != ButtonId::Shape || IsDrawingTool(choices.tool)));
+                SendMessageW(bar, TB_ENABLEBUTTON, spec.id, surfaceButtonsEnabled && IsEnabled(spec.id, status) && (spec.id != ButtonId::Shape || IsDrawingTool(choices.tool)));
                 SendMessageW(bar, TB_CHECKBUTTON, spec.id, IsChecked(spec.id, choices, status));
             }
         }
