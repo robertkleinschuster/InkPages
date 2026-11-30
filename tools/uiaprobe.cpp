@@ -4,6 +4,8 @@
 //                                          pixels (exit code 1 when there is none) - UI tests click it there
 //   uiaprobe.exe <window class> <text> --tree-item   match tree items only
 //   uiaprobe.exe <window class> <text> --exact       match the full name
+//   uiaprobe.exe <window class> <text> --visible     only elements on the screen (not in hidden windows, not scrolled
+//                                                    out of view: UIA's IsOffscreen); options combine
 //   uiaprobe.exe --focus                   the focused element: control type, class, keyboard focus, text pattern and
 //                                          its text, bounds (exit code 1 when it has no text pattern)
 //   uiaprobe.exe --keyboard                the touch keyboard's windows (TextInputHost): class, title, visible, cloaked,
@@ -26,12 +28,20 @@
 
 namespace
 {
+    bool OnScreen(IUIAutomationElement* element)
+    {
+        BOOL offscreen = TRUE;
+        winrt::check_hresult(element->get_CurrentIsOffscreen(&offscreen));
+        return !offscreen;
+    }
+
     struct Probe
     {
         IUIAutomationTreeWalker* walker;
         std::wstring find;
         bool treeItemsOnly = false;
         bool exactName = false;
+        bool visibleOnly = false;
         bool found = false;
 
         void Visit(IUIAutomationElement* element, int depth)
@@ -52,7 +62,7 @@ namespace
                     wprintf(L"%*s%d '%s' id '%s'\n", depth * 2, L"", type, text.c_str(), id ? id : L"");
                 }
                 else if ((!treeItemsOnly || type == UIA_TreeItemControlTypeId) &&
-                    (exactName ? text == find : text.find(find) != std::wstring::npos))
+                    (exactName ? text == find : text.find(find) != std::wstring::npos) && (!visibleOnly || OnScreen(child.get())))
                 {
                     RECT r{};
                     child->get_CurrentBoundingRectangle(&r);
@@ -169,8 +179,20 @@ int wmain(int argc, wchar_t** argv)
         winrt::check_hresult(uia->ElementFromHandle(window, root.put()));
         winrt::com_ptr<IUIAutomationTreeWalker> walker;
         winrt::check_hresult(uia->get_RawViewWalker(walker.put()));
-        std::wstring_view option = argc > 3 ? argv[3] : L"";
-        Probe probe{ walker.get(), argc > 2 ? argv[2] : L"", option == L"--tree-item", option == L"--exact" };
+        Probe probe{ walker.get(), argc > 2 ? argv[2] : L"" };
+        for (int i = 3; i < argc; ++i)
+        {
+            std::wstring_view option = argv[i];
+            if (option == L"--tree-item") probe.treeItemsOnly = true;
+            else if (option == L"--exact") probe.exactName = true;
+            else if (option == L"--visible") probe.visibleOnly = true;
+            else
+            {
+                fwprintf(stderr, L"unknown option %s
+", argv[i]);
+                return 2;
+            }
+        }
         probe.Visit(root.get(), 0);
         return probe.find.empty() || probe.found ? 0 : 1;
     }
