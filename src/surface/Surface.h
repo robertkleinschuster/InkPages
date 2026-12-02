@@ -44,6 +44,7 @@ namespace inkpages::detail
         PageLayout const& Layout() const override { return layout; }
         void ZoomTo(float zoom) override;
         void FitWidth() override;
+        void ShowStart() override;
         void FitPage() override;
         std::optional<ViewPlace> CurrentPlace() const override;
         void GoTo(ViewPlace place) override;

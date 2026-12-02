@@ -59,7 +59,7 @@ toolbar->choicesChanged = [](inkpages::ToolChoices const& c) { save(c.Serialize(
 - **Pages and view:** `MarkCurrentPage(bool)` (the page in view outlined in the accent color; turn it on for more than
   one page), `SetPages`, `InsertPages(index, specs)`, `RemovePage(index)`, `MovePage(from, to)` (the history,
   strokes, stroke keys and page layers follow; edits of a removed page are dropped; remap your own per-page data with
-  `model/PageMap.h`; the strokes you keep for `store`d pages in `pagesRemapped`, ink thread, in order with load/store), `ZoomTo`, `FitWidth`, `FitPage`, `CurrentPlace`/`GoTo(ViewPlace)` (page-relative places: Back/Forward with `model/ViewHistory.h`, a document's last position), `ScrollToPage`, `ScrollTo(page, point)` (the point to the view's top left, 16 DIPs in: outline
+  `model/PageMap.h`; the strokes you keep for `store`d pages in `pagesRemapped`, ink thread, in order with load/store), `ZoomTo`, `FitWidth`, `ShowStart` (a new document: its start at fit width), `FitPage`, `CurrentPlace`/`GoTo(ViewPlace)` (page-relative places: Back/Forward with `model/ViewHistory.h`, a document's last position), `ScrollToPage`, `ScrollTo(page, point)` (the point to the view's top left, 16 DIPs in: outline
   entries, links), `RevealRect(page, area)` (scrolls only as far as needed: search hits), `PageInView`, `Layout`, `viewChanged`.
   Finger/touchpad pan and pinch, wheel scrolls, Ctrl+wheel zooms; the middle mouse button dragged pans; with the
   keyboard focus (taken on a mouse press) DirectManipulation's keys, else arrows, Page Up/Down, (Shift+)Space, Home/End

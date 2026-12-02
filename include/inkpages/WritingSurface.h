@@ -137,7 +137,11 @@ namespace inkpages
         virtual void MovePage(int from, int to) = 0;
         virtual PageLayout const& Layout() const = 0;
         virtual void ZoomTo(float zoom) = 0;    // around the view's center
+        /// The pages as wide as the view; the place at the view's top stays.
         virtual void FitWidth() = 0;
+        /// The document's start at fit width: a document shown for the first time (SetPages keeps the view's place,
+        /// which was the previous document's).
+        virtual void ShowStart() = 0;
         /// The page in view whole (half a gap around it), centered.
         virtual void FitPage() = 0;
         /// Where the view is: the page and point at its top left, and the zoom (none without pages).

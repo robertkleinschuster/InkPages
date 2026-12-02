@@ -784,6 +784,16 @@ namespace inkpages::detail
         });
     }
 
+    void Surface::ShowStart()
+    {
+        WhenReady([this] {
+            SizeF size = ClientSize();
+            float z = ClampZoom(FitWidthZoom(layout.DocumentSize().width, size.width, scale), options.minZoom, options.maxZoom);
+            Log(std::format("surface: to the document's start, zoom {:.2f}", z));
+            ZoomToRect({ 0, 0, size.width / z, size.height / z });
+        });
+    }
+
     void Surface::FitPage()
     {
         if (layout.Count() == 0) return;
