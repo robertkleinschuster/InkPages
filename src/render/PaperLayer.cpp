@@ -28,12 +28,18 @@ namespace inkpages::detail
 
     void PaperLayer::MoveTo(RectF to, Underlay next)
     {
-        bool resized = to.Width() != page.Width() || to.Height() != page.Height();
+        // The rectangle's width and height are float differences: the same page at another place can differ in the
+        // last bit (841.88989 instead of 841.89001), which is no new size.
+        auto differs = [](float a, float b) { return std::abs(a - b) > 0.01f; };
+        bool resized = differs(to.Width(), page.Width()) || differs(to.Height(), page.Height());
         page = to;
         underlay = std::move(next);
         if (resized)
         {
-            scale = 0; // the next Update sizes and draws it
+            // The old drawing must not stay where the sheet was (it would show over the page there until the next
+            // Update): discard it; the next Update sizes and draws it.
+            winrt::check_hresult(surface->Trim(nullptr, 0));
+            scale = 0;
             drawn = {};
             return;
         }
