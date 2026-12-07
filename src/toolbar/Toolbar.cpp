@@ -205,7 +205,6 @@ namespace inkpages
                 if (b.glyph) return GlyphIcon(b.glyph, NotebookBlue, {}, size);
                 return PathIcon(b.path, b.pathSize, NotebookBlue, size);
             }
-            if (spec.glyph) return GlyphIcon(spec.glyph, NotebookBlue, {}, size);
             auto accent = spec.bar;
             if (accent && darkPaperPreview)
                 accent = PaperAppearance::DarkToolInk(*accent, IsPreset(spec.id, ButtonId::Highlighter));

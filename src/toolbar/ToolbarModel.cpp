@@ -41,8 +41,7 @@ namespace inkpages::detail
         b.push_back({ ButtonId::Paste, ToolbarSymbol::Paste });
         b.push_back({ ButtonId::Duplicate, ToolbarSymbol::Duplicate });
         b.push_back({ ButtonId::Delete, ToolbarSymbol::Delete });
-        b.push_back({ ButtonId::Recolor, ToolbarSymbol{}, std::nullopt, Menu, false });
-        b.back().glyph = 0xE790; // Segoe Fluent Icons "Color" (the shared atlas has no tile for it yet)
+        b.push_back({ ButtonId::Recolor, ToolbarSymbol::Recolor, std::nullopt, Menu, false });
         bool first = true;
         for (size_t i = 0; i < extensions.size(); ++i)
         {

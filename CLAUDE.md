@@ -213,7 +213,7 @@ toolbar  ->  surface  ->  text, tools  ->  ink  ->  render  ->  model        (ba
   (a swatch bitmap replaces the check mark, so the current color is bold) – windowed popups, pen taps reach them. A
   second tap on the active preset opens its menu (WinUI behavior). Numbers use `ToolbarTexts::decimalSeparator`
   ("0,85 pt"). InkPages owns the shared icon set. The embedded `assets/toolbar-icons.png` atlas has five columns
-  and six rows of 64 px tiles in `ToolbarSymbol` order (26 used of 30; a new row needs `AtlasRows` in
+  and six rows of 64 px tiles in `ToolbarSymbol` order (27 used of 30; a new row needs `AtlasRows` in
   `Icons.cpp`). New tiles come from Codex imagegen in the set's style, cropped and scaled to ~58 px. WIC scales the selected
   tile to the toolbar's current DPI.
   The native toolbar uses `TBSTYLE_WRAPABLE`. Apps call `HeightForWidth` before laying out the content below it.
@@ -304,8 +304,9 @@ toolbar  ->  surface  ->  text, tools  ->  ink  ->  render  ->  model        (ba
   frame has inline rotation, delete and duplicate handles. Inside it, a barrel tap duplicates and a barrel drag moves.
   **Recolor** (`RecolorSelection`, toolbar button "color of the selected ink" with the pen palette): the selected
   strokes are replaced by copies with the new red/green/blue and their own alpha (a highlighter stays transparent), keys
-  follow (`StrokeKeys::Copied`), one undo step; the app's pictures and texts keep their colors. The button's icon is the
-  Segoe Fluent Icons glyph E790 "Color" (`ButtonSpec::glyph`) until the atlas gets a tile for it.
+  follow (`StrokeKeys::Copied`), one undo step; the app's pictures and texts keep their colors. Its atlas tile (a
+  palette, `ToolbarSymbol::Recolor`) came from Codex: `codex exec -i assets/toolbar-icons.png` with the prompt on stdin
+  (Windows PowerShell splits a multi-line argument), PNG with real alpha, cropped to its alpha box and scaled to 58 px.
 - **Shapes** on unprocessed input (preview in the overlay), one stroke of even width. **Recognition:**
   `InkAnalyzer.AnalyzeAsync` (Completed handler, result posted to the ink thread); the freehand stroke is replaced by
   the outline as its own undo step.

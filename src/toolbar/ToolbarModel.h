@@ -33,7 +33,6 @@ namespace inkpages::detail
         std::optional<Color> bar; // a preset's color
         ButtonKind kind = ButtonKind::Command;
         bool groupStart = false;  // a separator before it
-        wchar_t glyph = 0;        // a Segoe Fluent Icons glyph instead of the symbol (a built-in button the atlas has no tile for)
     };
 
     /// What the toolbar's states depend on besides the choices.
