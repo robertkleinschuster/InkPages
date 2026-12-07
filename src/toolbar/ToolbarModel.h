@@ -18,12 +18,13 @@ namespace inkpages::detail
         constexpr int Pen = 200, Highlighter = 300; // + preset index
         constexpr int Eraser = 400, WholeStrokes = 401;
         constexpr int Select = 500, Shape = 501, Ruler = 502, Text = 503, Laser = 504, CopyArea = 505;
-        constexpr int Cut = 600, Copy = 601, Paste = 602, Duplicate = 603, Delete = 604;
+        constexpr int Cut = 600, Copy = 601, Paste = 602, Duplicate = 603, Delete = 604, Recolor = 605;
         constexpr int Extension = 1000; // + index of the app's button
         constexpr int PresetRange = 20;
     }
 
-    enum class ButtonKind { Command, Check, CheckWithMenu };
+    /// Menu: the whole button opens a menu (BTNS_WHOLEDROPDOWN).
+    enum class ButtonKind { Command, Check, CheckWithMenu, Menu };
 
     struct ButtonSpec
     {
@@ -32,6 +33,7 @@ namespace inkpages::detail
         std::optional<Color> bar; // a preset's color
         ButtonKind kind = ButtonKind::Command;
         bool groupStart = false;  // a separator before it
+        wchar_t glyph = 0;        // a Segoe Fluent Icons glyph instead of the symbol (a built-in button the atlas has no tile for)
     };
 
     /// What the toolbar's states depend on besides the choices.

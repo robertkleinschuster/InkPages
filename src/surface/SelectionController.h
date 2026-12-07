@@ -81,6 +81,7 @@ namespace inkpages::detail
         void PasteAt(PointF at);
         void Duplicate();
         void Delete();
+        void Recolor(Color color);
         void SelectAll(int page);
 
     private:

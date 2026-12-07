@@ -302,6 +302,10 @@ toolbar  ->  surface  ->  text, tools  ->  ink  ->  render  ->  model        (ba
   (`CompositeEdit`). An inside tap keeps the selection, an outside tap clears it (the pen dot is dropped). Near the
   view's edge the drag scrolls (16 ms timer = one frame). Handles keep their screen size when the zoom changes. The
   frame has inline rotation, delete and duplicate handles. Inside it, a barrel tap duplicates and a barrel drag moves.
+  **Recolor** (`RecolorSelection`, toolbar button "color of the selected ink" with the pen palette): the selected
+  strokes are replaced by copies with the new red/green/blue and their own alpha (a highlighter stays transparent), keys
+  follow (`StrokeKeys::Copied`), one undo step; the app's pictures and texts keep their colors. The button's icon is the
+  Segoe Fluent Icons glyph E790 "Color" (`ButtonSpec::glyph`) until the atlas gets a tile for it.
 - **Shapes** on unprocessed input (preview in the overlay), one stroke of even width. **Recognition:**
   `InkAnalyzer.AnalyzeAsync` (Completed handler, result posted to the ink thread); the freehand stroke is replaced by
   the outline as its own undo step.

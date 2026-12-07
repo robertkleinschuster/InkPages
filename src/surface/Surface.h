@@ -80,6 +80,7 @@ namespace inkpages::detail
         void PasteAt(PointF document) override { selection->PasteAt(document); }
         void Duplicate() override { selection->Duplicate(); }
         void DeleteSelection() override { selection->Delete(); }
+        void RecolorSelection(Color color) override { selection->Recolor(color); }
         void SelectAll() override;
         void ClearSelection() override { selection->Clear(); }
 

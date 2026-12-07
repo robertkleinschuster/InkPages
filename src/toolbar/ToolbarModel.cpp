@@ -41,6 +41,8 @@ namespace inkpages::detail
         b.push_back({ ButtonId::Paste, ToolbarSymbol::Paste });
         b.push_back({ ButtonId::Duplicate, ToolbarSymbol::Duplicate });
         b.push_back({ ButtonId::Delete, ToolbarSymbol::Delete });
+        b.push_back({ ButtonId::Recolor, ToolbarSymbol{}, std::nullopt, Menu, false });
+        b.back().glyph = 0xE790; // Segoe Fluent Icons "Color" (the shared atlas has no tile for it yet)
         bool first = true;
         for (size_t i = 0; i < extensions.size(); ++i)
         {
@@ -85,7 +87,8 @@ namespace inkpages::detail
         case ButtonId::Cut:
         case ButtonId::Copy:
         case ButtonId::Duplicate:
-        case ButtonId::Delete: return s.hasSelection;
+        case ButtonId::Delete:
+        case ButtonId::Recolor: return s.hasSelection;
         default: return true;
         }
     }
@@ -156,6 +159,7 @@ namespace inkpages::detail
         case ButtonId::Paste: return t.paste;
         case ButtonId::Duplicate: return t.duplicate;
         case ButtonId::Delete: return t.deleteSelection;
+        case ButtonId::Recolor: return t.recolor;
         default: return {};
         }
     }

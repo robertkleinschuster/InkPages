@@ -239,6 +239,10 @@ namespace inkpages
         virtual void PasteAt(PointF document) = 0;
         virtual void Duplicate() = 0;
         virtual void DeleteSelection() = 0;
+        /// The selected strokes take `color`'s red, green and blue (each keeps its alpha: a highlighter stays a
+        /// highlighter), one undo step; the app's pictures and texts in the selection keep theirs. The strokes keep their
+        /// keys: the app finds its strokes again and sees the new color in `store`/`StrokesOf`.
+        virtual void RecolorSelection(Color color) = 0;
         virtual void SelectAll() = 0;            // the page in view
         virtual void ClearSelection() = 0;
         /// The app's own clipboard format (unset: Windows ink's clipboard). `pasteFromClipboard` gets the document

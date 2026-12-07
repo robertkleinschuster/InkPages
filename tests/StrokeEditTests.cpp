@@ -105,4 +105,27 @@ namespace inkpages::tests
         EXPECT_FALSE(selected.Selected());
         EXPECT_FALSE(other.Selected());
     }
+
+    TEST_F(StrokeEditTest, RecolorKeepsAlphaAndKeyAndUndoes)
+    {
+        auto attributes = InkDrawingAttributes();
+        attributes.Color({ 0x7f, 0xff, 0xff, 0x00 }); // a transparent yellow, as a highlighter
+        InkStroke s = MakeStroke({ { { 100, 100 } }, { { 200, 110 } } }, attributes);
+        ink.Add(s, 0);
+        ink.keys.Loaded(s.Id(), 42, {}, ink.Origin(0));
+        InkSelection selection(ink);
+        selection.SelectAll(0);
+        auto edit = selection.Recolor({ 0xFF, 0x00, 0x00, 0xFF });
+        ASSERT_EQ(1u, Count());
+        InkStroke now = ink.container.GetStrokes().GetAt(0);
+        auto c = now.DrawingAttributes().Color();
+        EXPECT_EQ(0x7f, c.A) << "the stroke keeps its transparency";
+        EXPECT_EQ(0x00, c.R);
+        EXPECT_EQ(0xFF, c.B);
+        EXPECT_EQ(42u, ink.keys.Find(now.Id(), ink.Origin(0)).value().key) << "the app still knows its stroke";
+        EXPECT_EQ(1u, selection.Current().ids.count(now.Id())) << "the recolored stroke stays selected";
+        edit->Undo();
+        ASSERT_EQ(1u, Count());
+        EXPECT_EQ(0xFF, ink.container.GetStrokes().GetAt(0).DrawingAttributes().Color().R) << "undo brings the yellow back";
+    }
 }

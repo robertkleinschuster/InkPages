@@ -508,6 +508,12 @@ namespace inkpages::detail
         PushWith([](ToolInput& t) { return t.Selection().Delete(); }, pictureEdit, false);
     }
 
+    void SelectionController::Recolor(Color color)
+    {
+        if (strokes.Empty()) return; // the app's pictures and texts keep their colors
+        PushWith([color](ToolInput& t) { return t.Selection().Recolor(color); }, nullptr, true);
+    }
+
     void SelectionController::Duplicate()
     {
         if (!HasSelection()) return;

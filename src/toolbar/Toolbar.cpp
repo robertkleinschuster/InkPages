@@ -174,7 +174,8 @@ namespace inkpages
                 nextNames.push_back(NameOf(spec.id, choices, texts, extensions));
                 b.iString = reinterpret_cast<INT_PTR>(nextNames.back().c_str());
                 b.fsStyle = static_cast<BYTE>(spec.kind == ButtonKind::Command ? BTNS_BUTTON
-                    : spec.kind == ButtonKind::Check ? BTNS_CHECK : BTNS_CHECK | BTNS_DROPDOWN);
+                    : spec.kind == ButtonKind::Check ? BTNS_CHECK
+                    : spec.kind == ButtonKind::Menu ? BTNS_WHOLEDROPDOWN : BTNS_CHECK | BTNS_DROPDOWN);
                 buttons.push_back(b);
             }
             while (SendMessageW(bar, TB_BUTTONCOUNT, 0, 0) > 0)
@@ -204,6 +205,7 @@ namespace inkpages
                 if (b.glyph) return GlyphIcon(b.glyph, NotebookBlue, {}, size);
                 return PathIcon(b.path, b.pathSize, NotebookBlue, size);
             }
+            if (spec.glyph) return GlyphIcon(spec.glyph, NotebookBlue, {}, size);
             auto accent = spec.bar;
             if (accent && darkPaperPreview)
                 accent = PaperAppearance::DarkToolInk(*accent, IsPreset(spec.id, ButtonId::Highlighter));
@@ -404,6 +406,11 @@ namespace inkpages
                     choices = std::move(*chosen);
                     Apply(true);
                 }
+                return;
+            }
+            else if (id == ButtonId::Recolor)
+            {
+                if (auto color = RecolorMenu(container, anchor, texts, colors, darkPaperPreview)) surface.RecolorSelection(*color);
                 return;
             }
             else if (id == ButtonId::Laser) next = LaserMenu(container, anchor, choices, colors);

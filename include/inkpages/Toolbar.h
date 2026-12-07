@@ -4,7 +4,8 @@
 // the writing surface. Groups: undo/redo | pen presets (color and width from a dropdown: Xournal's palette and widths;
 // a second tap on the active preset opens it too) | highlighter presets | eraser + "erase whole strokes" toggle (its
 // dropdown: the exact eraser's size) | select (lasso or rectangle), shapes (kind, recognition), Windows' ruler and
-// protractor | the selection's commands | the app's own buttons.
+// protractor | the selection's commands (cut, copy, paste, duplicate, delete, the selected ink's color from the pen
+// palette) | the app's own buttons.
 // Texts come from the app (English defaults). Tool choices are the app's to keep: `choicesChanged`.
 
 #include <windows.h>
@@ -65,6 +66,7 @@ namespace inkpages
         std::wstring paste = L"Paste";
         std::wstring duplicate = L"Duplicate selection";
         std::wstring deleteSelection = L"Delete selection";
+        std::wstring recolor = L"Color of the selected ink";
         std::wstring undo = L"Undo";
         std::wstring redo = L"Redo";
         std::wstring color = L"Color";

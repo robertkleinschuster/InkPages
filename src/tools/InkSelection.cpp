@@ -164,6 +164,28 @@ namespace inkpages::detail
         return edit;
     }
 
+    std::shared_ptr<StrokeEdit> InkSelection::Recolor(Color color)
+    {
+        auto edit = std::make_shared<StrokeEdit>(ink);
+        auto strokes = Strokes();
+        EndPreview();
+        if (strokes.empty()) return edit;
+        std::vector<InkStroke> recolored;
+        for (InkStroke const& s : strokes)
+        {
+            auto attributes = ink.OriginalAttributes(s);
+            auto before = attributes.Color();
+            attributes.Color({ before.A, color.r, color.g, color.b });
+            edit->Removed(s, ink.PageOf(s));
+            recolored.push_back(Transformed(s, {}, attributes));
+            ink.keys.Copied(s.Id(), recolored.back().Id()); // the app's stroke, in another color
+        }
+        ink.Remove(strokes);
+        Place(recolored, *edit);
+        Log(std::format("selection: {} strokes recolored to #{:02x}{:02x}{:02x}", recolored.size(), color.r, color.g, color.b));
+        return edit;
+    }
+
     std::shared_ptr<StrokeEdit> InkSelection::Delete()
     {
         EndPreview();

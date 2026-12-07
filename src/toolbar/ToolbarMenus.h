@@ -25,6 +25,9 @@ namespace inkpages::detail
         std::optional<ToolbarColors> const& colors);
     std::optional<ToolChoices> TextMenu(HWND owner, RECT anchor, ToolChoices choices, ToolbarTexts const& texts,
         std::optional<ToolbarColors> const& colors, bool darkPaper);
+    /// The pen palette for the selected ink: the chosen color (as on light paper), or nothing.
+    std::optional<Color> RecolorMenu(HWND owner, RECT anchor, ToolbarTexts const& texts, std::optional<ToolbarColors> const& colors,
+        bool darkPaper);
     std::optional<ToolChoices> ShapeMenu(HWND owner, RECT anchor, ToolChoices choices, ToolbarTexts const& texts, std::optional<ToolbarColors> const& colors);
 
     struct StencilChoice

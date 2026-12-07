@@ -230,6 +230,21 @@ namespace inkpages::detail
         return c;
     }
 
+    std::optional<Color> RecolorMenu(HWND owner, RECT anchor, ToolbarTexts const& t, std::optional<ToolbarColors> const& colors,
+        bool darkPaper)
+    {
+        std::vector<Item> items;
+        for (size_t i = 0; i < Palette::Pens.size(); ++i)
+        {
+            auto color = Palette::Pens[i];
+            if (darkPaper) color = PaperAppearance::DarkToolInk(color, false);
+            items.push_back({ t.penColors[i], false, color });
+        }
+        int chosen = Show(owner, anchor, items, colors);
+        if (chosen < 0) return std::nullopt;
+        return Palette::Pens[chosen];
+    }
+
     std::optional<ToolChoices> ShapeMenu(HWND owner, RECT anchor, ToolChoices c, ToolbarTexts const& t, std::optional<ToolbarColors> const& colors)
     {
         std::vector<Item> items;
