@@ -116,6 +116,9 @@ namespace inkpages::detail
             POINTER_INPUT_TYPE type = TypeOf(wp);
             if (type == PT_TOUCH)
             {
+                POINT at = ClientOf(window, lp);
+                Log(std::format("touch: down {} at {},{} px (primary {}, pages {})", id, at.x, at.y,
+                    IS_POINTER_PRIMARY_WPARAM(wp) ? 1 : 0, viewport && viewport->Moving() ? "moving" : "still"));
                 if (touchSelection)
                 {
                     // The second finger takes over as a pinch. Undo the preview and give both contacts to Windows.
@@ -182,6 +185,7 @@ namespace inkpages::detail
                 }
                 if (cancelled)
                 {
+                    Log(std::format("touch: {} canceled by Windows", GET_POINTERID_WPARAM(wp)));
                     touchTaps->Cancel("Windows canceled the contact");
                     return 0;
                 }
